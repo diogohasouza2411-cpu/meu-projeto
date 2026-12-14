@@ -35,4 +35,4 @@ A
 """)
 
 pi_arredondado = input('Digite o valor de pi:')
-print (f'pi = {pi_arredondado}')
+print (f'pi é igual = {pi_arredondado}')
