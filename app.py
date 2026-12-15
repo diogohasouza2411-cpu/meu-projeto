@@ -1,3 +1,6 @@
+#Importanto a Biblioteca "os" do python
+import os
+
 print("""
 𝕊𝕒𝕓𝕠𝕣 𝔼𝕩𝕡𝕣𝕖𝕤𝕤
 """)
@@ -6,29 +9,37 @@ print("""
 
 
 print ('1. Cadastrar restaurante')
-print ('2. Listear restaurante')
+print ('2. Listar restaurantes')
 print ('3. Ativar restaurante')
 print ('4. Sair\n') 
 
 #input é usado para receber dados que o usuário digitará no console
-o#pcao_escolhida é uma variavel que irá armazenar o valor digitado pelo usuário
+#opcao_escolhida é uma variavel que irá armazenar o valor digitado pelo usuário
+
+opcao_escolhida = int(input('escolha uma opção:'))
+#int(input()) é utilizado para converter para uma string para int
+print(type(opcao_escolhida))
+#type é pra saber o tipo do valor
+print(type(1))
+
+#Função é um bloco de codigo que irá executar uma determinada ação
+#def é o comando para a iniciar a função
+def finalizar_app():
+
+# o "os.system('cls')" é utilizado para limpar a tela
+    os.system('cls')
+    print('Finalizando o app\n')
 
 
-opcao_escolhida = input('escolha uma opção:')
-print(f'opção escolhida: {opcao_escolhida}')
+#if, elsif e else
+if opcao_escolhida == 1:
+    print ('Cadastrar restaurante')
+elif opcao_escolhida == 2:
+    print ('Listar restaurantes')
+elif opcao_escolhida == 3:
+    print ('Ativar restaurante')
+else:
+    finalizar_app()
 
-#---------------------------------------------------------------------------------------------
 
-#EXERCICIOS
-#print ('Python na escola de progrmação da Alura')
 
-#nome = input('Digite seu nome:')
-#idade = input ('Digite sua idade:')
-#print (f'Olá {nome}, maravilhoso e lindo, com {idade} anos, bom e novo')
-
-#sep: significa separator (separador). Define o que será colocado entre os valores.
-#print('A','L','U','R','A',sep='\n')
-
-#.2f/.2 = Define duas casas decimais  /f = Indica a formatação como número decimal.
-#pi = 3.14159
-#print(f'O valor arredondado de pi é: {pi:.2f}')
