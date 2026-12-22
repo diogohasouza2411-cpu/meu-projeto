@@ -1,22 +1,104 @@
-numeros = [1,2,3,4,5,6,7,8,9,10]
-nomes = ['Jaqueline','Julia', 'Nicole', 'Gomes']
-anos = [2008, 2026]
+import os
 
+#"restaurantes" é uma lista o "{}" é usado para iniciar a criação de um dicionario
+#"nome" é uma chave e Praça é o valor da chave
+restaurantes = [{'nome' : 'Praça', 'categoria' : 'Japonesa', 'ativo' : False},
+                {'nome' : 'Pizza Suprema', 'categoria' : 'Pizza', 'ativo' : True},
+                {'nome' : 'Cantina', 'categoria' : 'Italiano', 'ativo' : False}]
 
-print('Listando todos os nomes RS\n')
-for nome in nomes:
-    print(f'.{nome}')
+def exibir_nome_do_programa():
+    print("""
+𝕊𝕒𝕓𝕠𝕣 𝔼𝕩𝕡𝕣𝕖𝕤𝕤
+""")
 
-#range(1, 11, 2)1 — Início: começa no número 1. 11 — Limite: não inclui o número 11. 2 — Passo: aumenta de 2 em 2.
-soma_impares = 0
-for i in range(1, 11, 2):
-    soma_impares += i
-print(soma_impares)
+def exibir_opcoes():
+    print('1. Cadastrar restaurante')
+    print('2. Listar restaurantes')
+    print('3. Alterar estado do restaurante')
+    print('4. Sair\n')
 
-for i in range(10, 0, -1):
-    print(i)
+def finalizar_app():
+    exibir_subtitulo('Finalizar app')
 
-numero_tabuada = int(input("Digite um número para a tabuada: "))
-for i in range(1, 11):
-    resultado = numero_tabuada * i
-    print(f"{numero_tabuada} x {i} = {resultado}")
+def voltar_ao_menu_principal():
+    input('\nDigite uma tecla para voltar ao menu ')
+    main()
+
+def opcao_invalida():
+    print('Opção inválida!\n')
+    voltar_ao_menu_principal()
+
+def exibir_subtitulo(texto):
+    os.system('cls')
+    linha = '*' * (len(texto) +4)
+    print(linha)
+    print(texto)
+    print(linha)
+    print()
+    
+
+def cadastrar_novo_restaurante():
+    exibir_subtitulo('Cadastro de novos restaurantes')
+    nome_do_restaurante = input('Digite o nome do restaurante que deseja cadastrar: ')
+    categoria = input(f'Digite a categoria do restaurante {nome_do_restaurante}: ')
+    dados_do_restaurante = {'nome': nome_do_restaurante, 'categoria': categoria, 'ativo':False}
+    restaurantes.append(dados_do_restaurante)
+    print(f'O restaurante {nome_do_restaurante} foi cadastrado com sucesso!')
+    
+    voltar_ao_menu_principal()
+
+def listar_restaurantes():
+    exibir_subtitulo('Listando restaurantes')
+    print(f'{'Nome do restaurante'.ljust(22)} | {'Categoria'.ljust(20)} | Status')
+# variavel = variavel["dicionario"]
+    for restaurante in restaurantes:
+        nome_restaurante = restaurante['nome']
+        categoria = restaurante['categoria']
+        ativo = 'ativado' if restaurante['ativo'] else 'desativado'
+        print(f'- {nome_restaurante.ljust(20)} | {categoria.ljust(20)} | {ativo}')
+    voltar_ao_menu_principal()
+
+def alterando_estado_restaurante():
+    exibir_subtitulo('Alterando estado do restaurante')
+    nome_restaurante = input('Digite o nome do restaurante que deseja alterar o estado: ')
+#"restaurante_encontrado = False" está falso pois ainda não encontramos o restaurante
+    restaurante_encontrado = False
+
+    for restaurante in restaurantes:
+        if nome_restaurante == restaurante['nome']:
+            restaurante_encontrado = True
+            restaurante['ativo'] = not restaurante['ativo']
+            mensagem = ( f'O restaurante {nome_restaurante} foi ativado com sucesso' 
+            if restaurante['ativo'] 
+            else f'O restaurante {nome_restaurante} foi desativado com sucesso')
+            print(mensagem)
+    if not restaurante_encontrado:
+        print('Restaurante não foi encontrado')
+
+    voltar_ao_menu_principal()        
+def escolher_opcao():
+    try:
+        opcao_escolhida = int(input('Escolha uma opção: '))
+        # opcao_escolhida = int(opcao_escolhida)
+
+        if opcao_escolhida == 1: 
+            cadastrar_novo_restaurante()
+        elif opcao_escolhida == 2: 
+            listar_restaurantes()
+        elif opcao_escolhida == 3: 
+            alterando_estado_restaurante()
+        elif opcao_escolhida == 4: 
+            finalizar_app()
+        else: 
+            opcao_invalida()
+    except:
+        opcao_invalida()
+
+def main():
+    os.system('cls')
+    exibir_nome_do_programa()
+    exibir_opcoes()
+    escolher_opcao()
+
+if __name__ == '__main__':
+    main()
